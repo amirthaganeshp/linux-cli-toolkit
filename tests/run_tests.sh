@@ -30,6 +30,11 @@ assert_contains() {
   fi
 }
 
+# 0. cli_basics_walkthrough.sh
+basics_out="$(bash "$ROOT_DIR/00_linux_commands_basics/cli_basics_walkthrough.sh" --dir "$ROOT_DIR")"
+assert_contains "$basics_out" "lines=5 errors=1" "cli_basics_walkthrough counts lines and errors"
+assert_contains "$basics_out" "shell_scripts=" "cli_basics_walkthrough scans shell scripts"
+
 # 1. safe_backup.sh dry-run and real archive + pruning
 mkdir -p "$TMP_DIR/src" "$TMP_DIR/backups"
 printf 'hello\n' > "$TMP_DIR/src/data.txt"
