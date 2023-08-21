@@ -1,0 +1,5 @@
+2023-08-01 INFO service started
+2023-08-01 WARN cache miss user=42
+2023-08-01 ERROR database timeout
+2023-08-01 WARN cache miss user=42
+2023-08-01 INFO healthcheck ok

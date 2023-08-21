@@ -1,4 +1,5 @@
 *.log
+!00_linux_commands_basics/demo_sandbox/logs/app.log
 *.tar.gz
 .DS_Store
 Thumbs.db
