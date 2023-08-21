@@ -1,70 +1,77 @@
-# Linux CLI Commands Basics
+# 00 · Linux Filesystem Anatomy & Basic Commands Demo
 
-Quick-reference guide to core Linux shell commands used in day-to-day engineering, debugging, and the scripts in this toolkit.
+Start here before `01_filesystem_and_permissions`. This guide explains how Linux organizes files and commands, documents every essential command (`pwd`, `ls`, `cd`, `mkdir`, `cp`, `mv`, `rm`, `cat`, `head`, `tail`, `grep`, `find`, `chmod`, `tar`), includes dummy files in `demo_sandbox/`, and provides a runnable script (`cli_basics_walkthrough.sh`) that demonstrates what happens step by step when you run each command.
 
-## 1. Navigation & File Inspection
+---
 
-| Command | Example | Purpose |
+## 1. Anatomy of Linux & a Shell Command
+
+### Linux Filesystem Hierarchy
+```text
+/
+├── bin/ , usr/bin/   # User binaries (ls, cp, grep, python)
+├── etc/              # System configuration files
+├── home/<user>/      # Personal user files
+├── tmp/              # Temporary scratch files (cleared on reboot)
+└── var/log/          # System & application log files
+```
+
+### Anatomy of a Command
+```text
+grep  -rn  "ERROR"  ./demo_sandbox/logs/
+ │     │      │              │
+ │     │      │              └── Target path (argument)
+ │     │      └── Pattern (argument)
+ │     └── Flags / options (-r recursive, -n line numbers)
+ └── Command / executable
+```
+
+Every process also has **3 standard streams**: `0` (`stdin` keyboard/input), `1` (`stdout` normal output), and `2` (`stderr` errors). You connect commands with **pipes (`|`)** and redirect output with **`>`** (overwrite) or **`>>`** (append).
+
+---
+
+## 2. Core Commands Reference (With Dummy-Folder Examples)
+
+### Navigation & Inspection
+| Command | What It Does | Example |
 |---|---|---|
-| `pwd` | `pwd` | Print current working directory |
-| `ls` | `ls -lah` | List files (`-l` long, `-a` hidden, `-h` human sizes) |
-| `cd` | `cd /var/log` / `cd -` | Change directory (`-` jumps to previous dir) |
-| `tree` | `tree -L 2` | Visualize directory tree up to depth 2 |
-| `file` | `file archive.tar.gz` | Detect file type from header bytes |
-| `stat` | `stat app.log` | Show size, permissions, inode, and timestamps |
-| `cat` / `less` | `less +F app.log` | View file (`+F` follows live appends) |
-| `head` / `tail` | `tail -n 50 -f app.log` | Inspect first/last lines or stream new lines |
+| `pwd` | Print working directory | `pwd` → `/home/user/linux-cli-toolkit` |
+| `ls` | List files & permissions | `ls -lah demo_sandbox/` |
+| `cd` | Change directory (`cd -` goes back) | `cd demo_sandbox` |
+| `cat` | Print entire file contents | `cat demo_sandbox/notes.txt` |
+| `head` / `tail` | First / last `N` lines | `head -n 2 demo_sandbox/logs/app.log` |
+| `wc` | Count lines (`-l`), words (`-w`), bytes (`-c`) | `wc -l demo_sandbox/logs/app.log` |
 
-## 2. File Operations & Permissions
-
-| Command | Example | Purpose |
+### Creating, Copying, Moving & Deleting Files
+| Command | What It Does | Example |
 |---|---|---|
-| `mkdir` | `mkdir -p src/logs` | Create nested directories safely |
-| `cp` | `cp -r src/ backup/` | Copy files or directories recursively |
-| `mv` | `mv old.txt new.txt` | Rename or move files/directories |
-| `rm` | `rm -rf build/` | Remove files/directories (use with caution) |
-| `ln` | `ln -s /opt/app/bin/cli /usr/local/bin/cli` | Create symbolic link |
-| `chmod` | `chmod 750 deploy.sh` / `chmod +x run.sh` | Change permissions (octal or symbolic) |
-| `chown` | `chown -R appuser:appgroup /var/lib/app` | Change file owner and group |
+| `mkdir` | Create folders (`-p` creates parents) | `mkdir -p work/archive/2023` |
+| `touch` | Create empty file or update timestamp | `touch work/notes.txt` |
+| `cp` | Copy files or folders (`-r` recursive) | `cp demo_sandbox/notes.txt work/notes_copy.txt` |
+| `mv` | Move or rename file/folder | `mv work/notes_copy.txt work/renamed.txt` |
+| `rm` | Delete file (`-r` folder; be careful!) | `rm -f work/renamed.txt` |
+| `chmod` | Change permissions (`750`, `+x`) | `chmod +x deploy.sh` |
 
-## 3. Search, Text Processing & Pipes
-
-| Command | Example | Purpose |
+### Searching, Pipes & Archives
+| Command | What It Does | Example |
 |---|---|---|
-| `find` | `find . -type f -name '*.log' -mtime +7` | Locate files by name, type, size, or age |
-| `grep` | `grep -rnE "ERROR\|WARN" logs/` | Recursive extended-regex text search |
-| `wc` | `wc -l access.log` | Count lines (`-l`), words (`-w`), or bytes (`-c`) |
-| `sort` / `uniq` | `sort access.log \| uniq -c \| sort -nr` | Frequency counts sorted descending |
-| `cut` | `cut -d',' -f1,3 users.csv` | Extract delimited columns |
-| `awk` | `awk '$4 >= 500 {print $1, $3}' access.log` | Filter & aggregate structured columns |
-| `sed` | `sed -n '1,20p' config.conf` | Stream-edit or slice line ranges |
-| `jq` | `jq '.items[] \| {id, status}' data.json` | Query and reshape JSON |
-| `xargs` | `find . -name '*.tmp' -print0 \| xargs -0 rm -f` | Safely pass null-delimited paths to commands |
+| `grep` | Search text (`-r` recursive, `-n` line num, `-i` ignore case) | `grep -rn "ERROR" demo_sandbox/` |
+| `find` | Find files by name/type/size/age | `find demo_sandbox -type f -name "*.log"` |
+| `sort` / `uniq` | Sort lines & count unique values | `sort app.log \| uniq -c \| sort -nr` |
+| `awk` / `sed` | Extract columns / stream-replace text | `awk '{print $1, $2}' app.log` |
+| `tar` | Bundle & compress (`.tar.gz`) | `tar -czf logs.tar.gz -C demo_sandbox logs` |
+| `df` / `du` | Check free disk / directory sizes | `df -h && du -sh demo_sandbox/*` |
 
-## 4. Processes, Disk & System Health
+---
 
-| Command | Example | Purpose |
-|---|---|---|
-| `ps` | `ps aux \| grep python` | Snapshot running processes |
-| `pgrep` / `pkill` | `pgrep -fa uvicorn` | Find/signal processes by pattern |
-| `kill` | `kill -TERM 1234` / `kill -9 1234` | Graceful stop (`TERM`) vs force kill (`KILL`) |
-| `top` / `htop` | `top -o %CPU` | Live CPU/memory process monitor |
-| `df` | `df -h` | Filesystem disk free space |
-| `du` | `du -sh * \| sort -h` | Directory sizes sorted human-readably |
-| `free` | `free -h` | RAM and swap usage |
-| `uptime` | `uptime` | Uptime and 1/5/15-min load averages |
+## 3. Dummy Files & What Happens When You Execute Them
 
-## 5. Networking & Archives
+Look inside [demo_sandbox/](demo_sandbox):
+- [demo_sandbox/notes.txt](demo_sandbox/notes.txt)
+- [demo_sandbox/logs/app.log](demo_sandbox/logs/app.log)
+- [demo_sandbox/data/users.csv](demo_sandbox/data/users.csv)
 
-| Command | Example | Purpose |
-|---|---|---|
-| `ss` | `ss -tulpn` | List listening TCP/UDP sockets & PIDs |
-| `curl` | `curl -fsS -I https://example.com` | HTTP status/headers check (`-f` fails on 4xx/5xx) |
-| `dig` / `nslookup` | `dig +short github.com` | DNS resolution lookup |
-| `ssh` / `scp` | `scp -i ~/.ssh/key file.tar.gz user@host:/tmp/` | Remote shell & encrypted file copy |
-| `tar` | `tar -czf out.tar.gz src/` / `tar -xzf out.tar.gz` | Create or extract `.tar.gz` archives |
-
-## Runnable Walkthrough
+Run the demo script (it copies `demo_sandbox/` into a temporary folder so your repo stays clean, executes `mkdir`, `cp`, `mv`, `rm`, `ls`, `cat`, `head`, `grep`, `find`, `sort | uniq -c`, and `tar`, and prints **before/after** results):
 
 ```bash
 bash 00_linux_commands_basics/cli_basics_walkthrough.sh --dir .
