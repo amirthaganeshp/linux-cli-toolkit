@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linux CLI Toolkit | Interactive Command &amp; Pipeline Lab</title>
+  <meta name="description" content="Interactive visual reference for core Linux commands (ls, cp, mkdir, grep, awk, find, chmod), interactive octal permission builder, and live grep|awk log pipeline.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>try{var s=localStorage.getItem('theme');if(s)document.documentElement.setAttribute('data-theme',s);}catch(e){}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <div class="brand-group">
+        <a class="back-link" href="https://amirthaganeshp.github.io/">← Portfolio</a>
+        <span class="sep">/</span>
+        <span class="brand-title">Linux CLI Toolkit</span>
+      </div>
+      <div class="top-actions">
+        <a class="btn-outline" href="https://github.com/amirthaganeshp/linux-cli-toolkit" target="_blank" rel="noopener">GitHub Repo →</a>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Linux CLI Utilities · Permissions · Awk / Sed / Grep Pipelines</p>
+      <h1>Linux CLI Toolkit Visually Explained</h1>
+      <p class="lead">
+        Interactive cheat sheet &amp; sandbox for <code>ls</code>, <code>cp</code>, <code>mkdir</code>, <code>find</code>, <code>grep</code>, <code>awk</code>, <code>sed</code>, <code>chmod</code>, and system diagnostics.
+      </p>
+    </section>
+
+    <section class="panel">
+      <div class="sec-head row-between">
+        <div>
+          <h2>0. Core Linux Command Family Cheat Sheet</h2>
+          <p>Filter commands by task family to inspect flags, mental models, and real-world sysadmin patterns.</p>
+        </div>
+        <div id="cmdTabs" class="seg-buttons"></div>
+      </div>
+      <div id="cmdGrid" class="card-grid"></div>
+    </section>
+
+    <section class="section two-col">
+      <div class="panel">
+        <div class="sec-head">
+          <h2>1. Interactive <code>chmod</code> Octal &amp; Symbolic Calculator</h2>
+          <p>Toggle r (4), w (2), x (1) bits to see how octal modes like <code>0750</code> and <code>0644</code> are built.</p>
+        </div>
+        <div id="permGrid" class="perm-grid"></div>
+        <div id="permOut" class="term"></div>
+      </div>
+
+      <div class="panel">
+        <div class="sec-head">
+          <h2>2. Live <code>grep</code> | <code>awk</code> Log Filter Simulator</h2>
+          <p>Filter sample Nginx access logs by substring/status (e.g. <code>500</code>, <code>404</code>, <code>/api</code>) and aggregate count by endpoint.</p>
+        </div>
+        <div class="inline-controls">
+          <input id="grepPat" type="text" value="500" placeholder="grep pattern..." aria-label="Grep pattern">
+          <button id="btnAllLogs" class="seg-btn" type="button">Show All (blank)</button>
+        </div>
+        <div id="grepOut" class="term"></div>
+      </div>
+    </section>
+
+    <section class="section panel">
+      <div class="sec-head">
+        <h2>3. Toolkit Modules (<code>shellcheck</code>-Clean Scripts)</h2>
+        <p>Tested via <code>bash tests/run_tests.sh</code> in GitHub Actions.</p>
+      </div>
+      <div id="modGrid" class="card-grid"></div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>Built from <a href="https://github.com/amirthaganeshp/linux-cli-toolkit" target="_blank" rel="noopener">linux-cli-toolkit</a> · Amirtha Ganesh Pugazhendhi</span>
+  </footer>
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -2,6 +2,8 @@
 
 Portable, `shellcheck`-clean Bash utilities for filesystem backups, log/CSV text pipelines, process retry wrappers, network readiness checks, and system diagnostics.
 
+**Live Interactive Visual Lab:** https://amirthaganeshp.github.io/linux-cli-toolkit/
+
 ## Modules
 
 | Module | Scripts | Focus |
