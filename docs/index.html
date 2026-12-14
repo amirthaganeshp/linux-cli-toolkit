@@ -38,10 +38,13 @@
     <section class="panel">
       <div class="sec-head row-between">
         <div>
-          <h2>0. Core Linux Command Family Cheat Sheet</h2>
-          <p>Filter commands by task family to inspect flags, mental models, and real-world sysadmin patterns.</p>
+          <h2>0. Major Linux Commands Reference (Navigation, Files, Text, Perms, Process, Network, Archives)</h2>
+          <p>Filter by family or type to search all everyday Linux commands, flags, and examples.</p>
         </div>
-        <div id="cmdTabs" class="seg-buttons"></div>
+        <div class="inline-controls" style="margin:0;">
+          <input id="cmdSearch" type="text" placeholder="Search (chmod, find, awk, ss...)" aria-label="Search Linux commands">
+          <div id="cmdTabs" class="seg-buttons"></div>
+        </div>
       </div>
       <div id="cmdGrid" class="card-grid"></div>
     </section>
