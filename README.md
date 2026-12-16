@@ -1,4 +1,4 @@
-# Linux CLI Toolkit — Visual Reference & Portable Operations Scripts
+# Linux Foundation & Toolkit — Visual Reference & Portable Operations Scripts
 
 Visually explained, segmented Linux guides paired with `shellcheck`-clean scripts for backups, `awk`/`sed`/`grep`/`jq` pipelines, atomic cron locks, SSH tunnels, and system health diagnostics.
 
