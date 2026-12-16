@@ -30,7 +30,17 @@ Every process also has **3 standard streams**: `0` (`stdin` keyboard/input), `1`
 
 ---
 
-## 2. Core Commands Reference (With Dummy-Folder Examples)
+## 2. Complete Segmented Command Handbooks (Syntax, When to Use & Real Examples)
+
+Every everyday Linux & Red Hat Developer Cheat Sheet command (75+ commands total) is organized with **Syntax**, **When to Use**, and **How to Use (with real output)** across 5 focused Markdown guides:
+
+1. **[01_files_navigation_archives_and_editors.md](01_files_navigation_archives_and_editors.md)** — `ls`, `pwd`, `cd`, `locate`, `find`, `mkdir`, `rmdir`, `rm`, `cp`, `mv`, `touch`, `file`, `ln`, `zip`, `unzip`, `tar`, `nano`, `vi`, `jed`
+2. **[02_text_output_and_pipes.md](02_text_output_and_pipes.md)** — `cat`, `more`, `less`, `clear`, `echo`, `tee`, `&&`, `grep`, `head`, `tail`, `cut`, `sort`, `diff`, `sed`, `awk`
+3. **[03_environment_users_and_permissions.md](03_environment_users_and_permissions.md)** — `env`, `export`, `printenv`, `source`, `which`, `man`, `history`, `alias`, `unalias`, `cal`, `sudo`, `su`, `whoami`, `useradd`, `userdel`, `passwd`, `chmod`, `chown`
+4. **[04_processes_disk_system_and_packages.md](04_processes_disk_system_and_packages.md)** — `top`, `htop`, `ps`, `time`, `watch`, `jobs`, `kill`, `df`, `du`, `uname`, `hostname`, `systemctl`, `shutdown`, `poweroff`, `reboot`, `apt`, `dnf`, `yum`
+5. **[05_networking_dns_and_remote_transfer.md](05_networking_dns_and_remote_transfer.md)** — `ping`, `ip`, `netstat`, `traceroute`, `nslookup`, `dig`, `wget`, `curl`, `ssh`, `scp`, `rsync`
+
+### Quick Cheat Sheet Snapshot (Core Commands Used in Dummy Sandbox)
 
 ### Navigation & Inspection
 | Command | What It Does | Example |
